@@ -1,0 +1,48 @@
+﻿@model List<phoneshop.Models.AdminPurchase>
+
+<h2 class="mb-4">🛒 Purchase List (Admin)</h2>
+
+<table class="table table-bordered table-striped text-center">
+    <thead class="table-dark">
+        <tr>
+            <th>User</th>
+            <th>Product</th>
+            <th>Image</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Total</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.registration_username</td>
+                <td>@item.product_name</td>
+
+                <td>
+                    <img src="~/images/@item.product_image" width="70" />
+                </td>
+
+                <td>@item.a_quantity</td>
+
+                <td>₹@item.product_price</td>
+
+                <td>₹@(item.a_quantity* item.product_price)</td>
+
+                <!-- 🔴 DELETE BUTTON -->
+                <td>
+                    <form asp-action="DeletePurchase" method="post">
+                        <input type="hidden" name="id" value="@item.addtocart_id" />
+                        <button class="btn btn-danger btn-sm"
+                                onclick="return confirm('Are you sure?')">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

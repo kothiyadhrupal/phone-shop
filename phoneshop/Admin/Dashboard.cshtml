@@ -1,0 +1,200 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #eef2f7;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: linear-gradient(180deg,#0f172a,#1e293b);
+            position: fixed;
+            padding-top: 20px;
+        }
+
+            .sidebar h2 {
+                color: white;
+                text-align: center;
+                margin-bottom: 30px;
+            }
+
+            .sidebar a {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: #cbd5f1;
+                padding: 12px 20px;
+                text-decoration: none;
+                transition: 0.3s;
+            }
+
+                .sidebar a:hover {
+                    background: #334155;
+                    color: white;
+                    padding-left: 25px;
+                }
+
+        /* MAIN */
+        .main {
+            margin-left: 240px;
+            padding: 25px;
+        }
+
+        /* TITLE */
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        /* CARDS */
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 230px;
+            padding: 25px;
+            border-radius: 15px;
+            color: white;
+            text-align: left;
+            position: relative;
+            transition: 0.4s;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+            .card i {
+                position: absolute;
+                top: 15px;
+                right: 15px;
+                font-size: 28px;
+                opacity: 0.3;
+            }
+
+            .card:hover {
+                transform: translateY(-10px) scale(1.05);
+                box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            }
+
+        /* COLORS */
+        .blue {
+            background: linear-gradient(135deg,#3b82f6,#2563eb);
+        }
+
+        .green {
+            background: linear-gradient(135deg,#22c55e,#16a34a);
+        }
+
+        .orange {
+            background: linear-gradient(135deg,#f97316,#ea580c);
+        }
+
+        .purple {
+            background: linear-gradient(135deg,#a855f7,#7e22ce);
+        }
+
+        .red {
+            background: linear-gradient(135deg,#ef4444,#dc2626);
+        }
+
+        .card a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+        }
+
+        /* TOPBAR */
+        .topbar {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <h2>🚀 Admin</h2>
+
+        <a href="/Admin/Dashboard"><i class="fa fa-home"></i> Dashboard</a>
+        <a href="/Category/Index"><i class="fa fa-list"></i> Category</a>
+        <a href="/Product/Index"><i class="fa fa-box"></i> Products</a>
+        <a href="/Order/Index"><i class="fa fa-shopping-cart"></i> Orders</a>
+        <a href="/User/AdminList"><i class="fa fa-users"></i> Users</a>
+        <a href="/Feedback/List"><i class="fa fa-comment"></i> Feedback</a>
+        <a href="/Admin/Logout"><i class="fa fa-sign-out-alt"></i> Logout</a>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <h3>Admin Dashboard</h3>
+            <span>Welcome Admin 👋</span>
+        </div>
+
+        <!-- CARDS -->
+        <div class="cards">
+
+            <div class="card blue">
+                <i class="fa fa-box"></i>
+                <h3>Products</h3>
+                <a href="/Product/Index">Open →</a>
+            </div>
+
+            <div class="card green">
+                <i class="fa fa-list"></i>
+                <h3>Category</h3>
+                <a href="/Category/Index">Open →</a>
+            </div>
+
+            <div class="card orange">
+                <i class="fa fa-users"></i>
+                <h3>Users</h3>
+                <a href="/User/AdminList">Open →</a>
+            </div>
+
+            <div class="card purple">
+                <i class="fa fa-shopping-cart"></i>
+                <h3>Orders</h3>
+                <a href="/Order/Index">Open →</a>
+            </div>
+
+            <div class="card red">
+                <i class="fa fa-comment"></i>
+                <h3>Feedback</h3>
+                <a href="/Feedback/List">Open →</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

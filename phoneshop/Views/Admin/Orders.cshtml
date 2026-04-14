@@ -1,0 +1,33 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>All Orders</h2>
+
+<table class="table">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Address</th>
+        <th>Action</th>   <!-- 🔹 New Column -->
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.order_id</td>
+            <td>@item.name</td>
+            <td>@item.phone</td>
+            <td>@item.address</td>
+            <td>
+                <!-- 🔴 Delete Button -->
+                <a href="/Order/Delete/@item.order_id"
+                   class="btn btn-danger"
+                   onclick="return confirm('Are you sure to delete this order?');">
+                    Delete
+                </a>
+            </td>
+        </tr>
+    }
+</table>

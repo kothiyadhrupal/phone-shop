@@ -1,0 +1,45 @@
+﻿@model List<Registration>
+
+@{
+    ViewData["Title"] = "AdminList";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1>Registered Users</h1>
+
+@if (Model == null || !Model.Any())
+{
+    <p>No users registered yet.</p>
+}
+else
+{
+    <table border="1" cellpadding="5" cellspacing="0" style="width:100%; border-collapse: collapse;">
+        <thead style="background-color: #f2f2f2;">
+            <tr>
+                <th>Username</th>
+                <th>Full Name</th>
+                <th>Address</th>
+                <th>City</th>
+                <th>Email</th>
+                <th>Contact</th>
+                <th>Security Question</th>
+                <th>Answer</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.registration_username</td>
+                    <td>@user.registration_fullname</td>
+                    <td>@user.registration_address</td>
+                    <td>@user.registration_city</td>
+                    <td>@user.registration_emailid</td>
+                    <td>@user.registration_contactno</td>
+                    <td>@user.registration_securityquestion</td>
+                    <td>@user.registration_answer</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

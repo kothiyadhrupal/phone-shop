@@ -1,0 +1,152 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f4f6f9;
+        }
+
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: #2c3e50;
+            position: fixed;
+            padding-top: 20px;
+        }
+
+            .sidebar h2 {
+                color: white;
+                text-align: center;
+            }
+
+            .sidebar a {
+                display: block;
+                color: white;
+                padding: 12px;
+                text-decoration: none;
+            }
+
+                .sidebar a:hover {
+                    background: #34495e;
+                }
+
+        .main {
+            margin-left: 220px;
+            padding: 20px;
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 200px;
+            padding: 25px;
+            border-radius: 10px;
+            color: white;
+            font-size: 18px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .blue {
+            background: #3498db;
+        }
+
+        .green {
+            background: #2ecc71;
+        }
+
+        .orange {
+            background: #e67e22;
+        }
+
+        .purple {
+            background: #9b59b6;
+        }
+
+        .red {
+            background: #e74c3c;
+        }
+
+        .card a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <h2>Admin</h2>
+
+        <a href="/Admin/Dashboard">Dashboard</a>
+        <a href="/User/AdminList">Users</a>
+        <a href="/Category/Index">Manage Category</a>
+        <a href="/Product/Index">Manage Product</a>
+        <a href="/Order/Index">View Purchase</a>
+        <a href="/Admin/Orders">order</a>
+
+        <a href="/Feedback/List">Feedback</a>
+        <a href="/Admin/Logout">Logout</a>
+
+    </div>
+
+    <div class="main">
+
+        <h1>Admin Dashboard</h1>
+
+        <div class="cards">
+
+            <div class="card blue">
+                Products <br><br>
+                <a href="/Product/index">Open</a>
+            </div>
+
+            <div class="card green">
+                Category <br><br>
+                <a href="/Category/Index">Open</a>
+            </div>
+
+            <div class="card orange">
+                Users <br><br>
+                <a href="User/AdminList">Open</a>
+            </div>
+
+            <div class="card purple">
+                view parchase <br><br>
+                <a href="/Order/Index">Open</a>
+            </div>
+
+            <div class="card red">
+                Feedback <br><br>
+                <a href="/Feedback/List">Open</a>
+            </div>
+
+            <div class="card red">
+                order <br><br>
+                <a href="/Admin/Orders">Open</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

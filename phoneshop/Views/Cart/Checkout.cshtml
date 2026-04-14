@@ -1,0 +1,79 @@
+﻿@model List<phoneshop.Models.AddToCart>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body {
+        background: #f5f7fa;
+    }
+
+    .container-box {
+        max-width: 1100px;
+        margin: 40px auto;
+    }
+
+    .box {
+        background: #fff;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+</style>
+
+<div class="container-box">
+    <div class="row">
+
+        <!-- LEFT FORM -->
+        <div class="col-md-7">
+            <div class="box">
+                <h4>Delivery Details</h4>
+
+                <form method="post" action="/Cart/PlaceOrder">
+
+                    <input type="text" name="name" class="form-control mb-2" placeholder="Full Name" required />
+
+                    <input type="email" name="email" class="form-control mb-2" placeholder="Email" required />
+
+                    <input type="text" name="phone" class="form-control mb-2" placeholder="Phone" required />
+
+                    <textarea name="address" class="form-control mb-2" placeholder="Address" required></textarea>
+                    <button class="btn btn-dark mt-2" a href="/Cart/ThankYou">Continue</button>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- RIGHT SUMMARY -->
+        <div class="col-md-5">
+            <div class="box">
+
+                <h5>Order Summary</h5>
+                <hr />
+
+                @{
+                    int total = 0;
+                }
+
+                @foreach (var item in Model)
+                {
+                    int itemTotal = item.a_quantity * item.product_price;
+                    total += itemTotal;
+
+                    <p>
+                        Qty: @item.a_quantity |
+                        ₹@item.product_price |
+                        Total: ₹@itemTotal
+                    </p>
+                }
+
+                <hr />
+
+                <h5>Total: ₹@total</h5>
+
+            </div>
+
+
+        </div>
+
+    </div>
+</div>

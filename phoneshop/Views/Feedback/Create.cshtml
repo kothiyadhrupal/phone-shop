@@ -1,0 +1,76 @@
+﻿@model Feedback
+
+<style>
+    body {
+        background: #f5f7fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    header {
+        background: #ff7a00;
+        color: #fff;
+        text-align: center;
+        padding: 15px 0;
+        font-size: 22px;
+        font-weight: 600;
+    }
+
+    h2 {
+        color: #ff7a00;
+        margin-bottom: 25px;
+        font-size: 26px;
+        text-align: center;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 14px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin-bottom: 18px;
+        font-size: 14px;
+        background: #fff;
+        color: #000;
+        font-weight: 500;
+    }
+
+    /* Button Style */
+    .view-btn {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 8px 12px;
+        background-color: #ff7a00;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+        .view-btn:hover {
+            background-color: #e66a00;
+        }
+</style>
+<main>
+    <div class="feedback-container">
+
+        @if (TempData["msg"] != null)
+        {
+            <p class="msg">@TempData["msg"]</p>
+        }
+
+        <h2>We value your feedback</h2>
+
+        <form asp-action="Create" method="post">
+            <input asp-for="registration_username" placeholder="Username" required />
+            <textarea asp-for="f_comment" placeholder="Write your feedback" rows="5" required></textarea>
+            <button type="submit">Submit</button>
+        </form>
+
+    </div>
+</main>

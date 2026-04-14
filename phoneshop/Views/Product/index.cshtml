@@ -1,0 +1,65 @@
+﻿@model List<Product>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4">Product List</h2>
+
+<a href="/Product/Create" class="btn btn-primary mb-3">+ Add New Product</a>
+
+<div class="card shadow">
+    <div class="card-body">
+        <table class="table table-bordered table-hover text-center align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Category</th>
+                    <th>Name</th>
+                    <th>Image</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Description</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.product_id</td>
+                        <td>@item.category_id</td>
+                        <td>@item.product_name</td>
+
+                        <td>
+                            <img src="~/images/@item.product_image"
+                                 width="60" height="60"
+                                 style="object-fit:cover; border-radius:8px;" />
+                        </td>
+
+                        <td>₹@item.product_price</td>
+                        <td>@item.product_quantity</td>
+                        <td>@item.product_description</td>
+
+                        <td>
+                            <a asp-action="Edit"
+                               asp-route-id="@item.product_id"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@item.product_id"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Are you sure want to delete?')">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+</div>

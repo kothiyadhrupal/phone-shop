@@ -1,0 +1,19 @@
+﻿@model phoneshop.Models.Registration
+
+<h2>User Registration</h2>
+
+<form method="post">
+    Username: <input asp-for="registration_username" /><br /><br />
+    Password: <input asp-for="registration_password" /><br /><br />
+    Full Name: <input asp-for="registration_fullname" /><br /><br />
+    Address: <input asp-for="registration_address" /><br /><br />
+    City: <input asp-for="registration_city" /><br /><br />
+    Email: <input asp-for="registration_emailid" /><br /><br />
+    Contact: <input asp-for="registration_contactno" /><br /><br />
+    Question: <input asp-for="registration_securityquestion" /><br /><br />
+    Answer: <input asp-for="registration_answer" /><br /><br />
+
+    <button type="submit">Register</button>
+</form>
+
+<p>@ViewBag.msg</p>

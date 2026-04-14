@@ -1,0 +1,69 @@
+﻿@model List<phoneshop.Models.Category>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">📂 Category Management</h2>
+    <span class="badge bg-dark fs-6 p-2">Total: @Model.Count</span>
+</div>
+
+<div class="card shadow-lg border-0 rounded-4">
+    <div class="card-body">
+
+        <div class="mb-3 text-end">
+            <a href="/Category/Create" class="btn btn-primary">
+                ➕ Add New Category
+            </a>
+        </div>
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="alert alert-warning text-center">
+                🚫 No categories available
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover text-center align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Category Name</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.category_Id</td>
+
+                                <td class="fw-semibold">
+                                    @item.category_name
+                                </td>
+
+                                <td>
+                                    <a href="/Category/Edit/@item.category_Id"
+                                       class="btn btn-warning btn-sm me-1">
+                                         Edit
+                                    </a>
+
+                                    <a href="/Category/Delete/@item.category_Id"
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Are you sure?')">
+                                        Delete
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+    </div>
+</div>

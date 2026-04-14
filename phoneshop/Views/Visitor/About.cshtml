@@ -1,0 +1,94 @@
+﻿@{
+    Layout = "~/Views/Visitor/_VisitorLayout.cshtml";
+}
+
+<style>
+    .about-hero {
+        background: linear-gradient(to right, #ff6600, #ff9966);
+        color: white;
+        padding: 60px 20px;
+        text-align: center;
+        border-radius: 10px;
+    }
+
+        .about-hero h1 {
+            font-size: 36px;
+        }
+
+    .about-container {
+        margin-top: 30px;
+        text-align: center;
+    }
+
+    .about-box {
+        max-width: 700px;
+        margin: auto;
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .features {
+        margin-top: 40px;
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+
+    .feature-card {
+        width: 220px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        text-align: center;
+        transition: 0.3s;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-card h3 {
+            color: #ff6600;
+        }
+</style>
+
+<!-- 🔥 Hero Section -->
+<div class="about-hero">
+    <h1>About Our Mobile Shop 📱</h1>
+    <p>Your trusted place for latest smartphones</p>
+</div>
+
+<!-- 🔹 About Content -->
+<div class="about-container">
+    <div class="about-box">
+        <p>
+            We provide latest mobile phones in Rajkot with best offers.
+            Our goal is to deliver high-quality smartphones at affordable prices.
+            We deal with top brands like Apple, Samsung, and OnePlus.
+        </p>
+    </div>
+</div>
+
+<!-- 🔥 Features -->
+<div class="features">
+
+    <div class="feature-card">
+        <h3>📱 Latest Models</h3>
+        <p>All new trending smartphones available</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>💰 Best Deals</h3>
+        <p>Unbeatable prices and offers</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>🤝 Trusted Shop</h3>
+        <p>Serving customers with trust & quality</p>
+    </div>
+
+</div>

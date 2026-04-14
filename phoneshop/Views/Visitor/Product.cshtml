@@ -1,0 +1,95 @@
+﻿@{
+    Layout = "~/Views/Visitor/_VisitorLayout.cshtml";
+}
+
+<style>
+    .title {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .product-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 25px;
+    }
+
+    .product-card {
+        width: 260px;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        transition: 0.3s;
+    }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+        }
+
+    .product-details {
+        padding: 15px;
+        text-align: center;
+    }
+
+    .price {
+        color: green;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .btn {
+        display: inline-block;
+        margin-top: 10px;
+        background: #ff6600;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+        .btn:hover {
+            background: #e65c00;
+        }
+</style>
+
+<h2 class="title">Our Latest Products 📱</h2>
+
+<div class="product-container">
+
+    <div class="product-card">
+        <img src="/images/iphone.jpg" alt="iPhone">
+        <div class="product-details">
+            <h3>iPhone 14</h3>
+            <p class="price">₹70,000</p>
+            <a asp-controller="Account" asp-action="Login" class="btn">Buy Now</a>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <img src="/images/samsung.jpg" alt="Samsung">
+        <div class="product-details">
+            <h3>Samsung S23</h3>
+            <p class="price">₹65,000</p>
+            <a asp-controller="Account" asp-action="Login" class="btn">Buy Now</a>
+        </div>
+    </div>
+
+    <div class="product-card">
+        <img src="/images/oneplus.jpg" alt="OnePlus">
+        <div class="product-details">
+            <h3>OnePlus 11</h3>
+            <p class="price">₹55,000</p>
+            <a asp-controller="Account
+" asp-action="Login" class="btn">Buy Now</a>
+        </div>
+    </div>
+
+</div>

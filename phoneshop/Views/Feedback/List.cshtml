@@ -1,0 +1,62 @@
+﻿@model List<Feedback>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4">💬 Feedback List</h2>
+
+<div class="card shadow">
+    <div class="card-body">
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info text-center">
+                No Feedback Available
+            </div>
+        }
+        else
+        {
+            <table class="table table-bordered table-hover text-center align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Comment</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var f in Model)
+                    {
+                        <tr>
+                            <td>@f.f_id</td>
+
+                            <td>
+                                <span class="badge bg-primary">
+                                    @f.registration_username
+                                </span>
+                            </td>
+
+                            <td style="max-width: 300px;">
+                                @f.f_comment
+                            </td>
+
+                            <td>
+                                <a asp-action="Delete"
+                                   asp-route-id="@f.f_id"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Are you sure want to delete this feedback?')">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        }
+
+    </div>
+</div>

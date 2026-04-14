@@ -1,0 +1,80 @@
+﻿@{
+    Layout = "~/Views/Visitor/_VisitorLayout.cshtml";
+}
+
+<style>
+    .contact-title {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .contact-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 30px;
+    }
+
+    .contact-card {
+        width: 300px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+        .contact-card h3 {
+            margin-bottom: 10px;
+            color: #ff6600;
+        }
+
+    .contact-form {
+        margin-top: 40px;
+        text-align: center;
+    }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 300px;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+    .btn {
+        background: #ff6600;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+    }
+
+        .btn:hover {
+            background: #e65c00;
+        }
+</style>
+
+<h2 class="contact-title">Contact Us </h2>
+
+<!-- 🔹 Contact Info Cards -->
+<div class="contact-container">
+
+    <div class="contact-card">
+        <h3>📧 Email</h3>
+        <p>mobileshop@gmail.com</p>
+    </div>
+
+    <div class="contact-card">
+        <h3>📱 Phone</h3>
+        <p>9876543210</p>
+    </div>
+
+    <div class="contact-card">
+        <h3>📍 Location</h3>
+        <p>Rajkot, Gujarat</p>
+    </div>
+
+</div>

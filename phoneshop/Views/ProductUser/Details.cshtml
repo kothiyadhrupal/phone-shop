@@ -1,0 +1,54 @@
+﻿@model phoneshop.Models.Product
+
+<h2 style="text-align:center;">Product Detail</h2>
+
+<form asp-controller="Cart" asp-action="AddToCart" method="post">
+
+    <table align="center" border="1" cellpadding="10">
+
+        <tr>
+            <td>Image</td>
+            <td>
+                <img src="~/images/@Model.product_image" width="230" height="150" />
+            </td>
+        </tr>
+
+        <tr>
+            <td>Name</td>
+            <td>@Model.product_name</td>
+        </tr>
+
+        <tr>
+            <td>Price</td>
+            <td>₹@Model.product_price</td>
+        </tr>
+
+        <tr>
+            <td>Stock</td>
+            <td>@Model.product_quantity</td>
+        </tr>
+
+        <tr>
+            <td>Quantity</td>
+            <td>
+                <input type="number" name="qty" min="1" required />
+            </td>
+        </tr>
+
+    </table>
+
+    <br />
+
+    <input type="hidden" name="id" value="@Model.product_id" />
+
+    <center>
+        <button type="submit">OK (Add To Cart)</button>
+    </center>
+
+</form>
+
+<br />
+
+<center>
+    <a href="/ProductUser/Index">Back</a>
+</center>

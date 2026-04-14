@@ -1,0 +1,95 @@
+﻿@{
+    Layout = "~/Views/Visitor/_VisitorLayout.cshtml";
+}
+
+<style>
+    .hero {
+        height: 400px;
+        background: linear-gradient(to right, #ff6600, #ff9966);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        border-radius: 10px;
+    }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+    .btn-main {
+        background: white;
+        color: #ff6600;
+        padding: 12px 20px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+        .btn-main:hover {
+            background: #222;
+            color: white;
+        }
+
+    .features {
+        margin-top: 40px;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .feature-box {
+        width: 250px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        text-align: center;
+        transition: 0.3s;
+    }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-box h3 {
+            color: #ff6600;
+        }
+</style>
+
+<!-- 🔥 Hero Section -->
+<div class="hero">
+    <h1>Welcome to Mobile Shop 📱</h1>
+    <p>Best Smartphones at Best Price</p>
+    <a asp-controller="Visitor" asp-action="Product" class="btn-main">Shop Now</a>
+</div>
+
+<!-- 🔥 Features Section -->
+<div class="features">
+
+    <div class="feature-box">
+        <h3>🚚 Free Delivery</h3>
+        <p>Get your products delivered fast & free</p>
+    </div>
+
+    <div class="feature-box">
+        <h3>💰 Best Price</h3>
+        <p>Affordable prices with best quality</p>
+    </div>
+
+    <div class="feature-box">
+        <h3>🔒 Secure Payment</h3>
+        <p>100% safe and secure payment</p>
+    </div>
+
+</div>

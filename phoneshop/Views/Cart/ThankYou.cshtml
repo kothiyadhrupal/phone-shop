@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "Thank You";
+}
+
+<div class="container text-center mt-5">
+
+    <div class="card shadow p-5">
+
+        <h1 class="text-primary fw-bold">
+            Thank You For Shopping 😊
+        </h1>
+
+        <br />
+
+        <!-- Image -->
+        <img src="~/images/thankyou.jpg" height="300" width="250" class="img-fluid mx-auto d-block" />
+
+        <br /><br />
+
+        <!-- Buttons -->
+        <a asp-controller="ProductUser" asp-action="Index" class="btn btn-warning me-2">
+            Continue Shopping
+        </a>
+
+        <a asp-controller="Cart" asp-action="Index" class="btn btn-dark">
+            View Cart
+        </a>
+
+    </div>
+
+</div>

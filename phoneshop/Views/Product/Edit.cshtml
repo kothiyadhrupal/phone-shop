@@ -1,0 +1,48 @@
+﻿@model Product
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 style="text-align:center;">Edit Product</h2>
+<div style="width:400px; margin:auto;">
+
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+
+        <input type="hidden" asp-for="product_id" />
+
+        <label>Category</label><br />
+        <select asp-for="category_id" asp-items="ViewBag.CategoryList" class="form-control"></select>
+        <br />
+
+        <label>Product Name</label>
+        <input asp-for="product_name" class="form-control" />
+        <br />
+
+        <label>Current Image</label><br />
+        <img src="~/images/@Model.product_image" width="120" />
+        <br /><br />
+
+        <input type="file" name="file" class="form-control" />
+        <br />
+
+        <label>Price</label>
+        <input asp-for="product_price" class="form-control" />
+        <br />
+
+        <label>Quantity</label>
+        <input asp-for="product_quantity" class="form-control" />
+        <br />
+
+        <label>Description</label>
+        <input asp-for="product_description" class="form-control" />
+        <br />
+
+        <div style="text-align:center;">
+            <button type="submit" class="btn btn-success">Update</button>
+            <a href="/Product" class="btn btn-secondary">Cancel</a>
+        </div>
+
+    </form>
+
+</div>

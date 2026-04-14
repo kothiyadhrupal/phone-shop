@@ -1,0 +1,85 @@
+﻿/* GLOBAL */
+body {
+    background-color: #ffffff;
+    color: #000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* LINKS */
+a {
+    color: #000;
+    text-decoration: none;
+}
+
+    a:hover {
+        color: #555;
+    }
+
+/* NAVBAR */
+.navbar {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.navbar-brand {
+    color: #000 !important;
+    font-weight: bold;
+}
+
+.nav-link {
+    color: #000 !important;
+}
+
+    .nav-link:hover {
+        color: #555 !important;
+    }
+
+/* BUTTONS */
+.btn-primary {
+    background-color: #000;
+    border: none;
+    color: #fff;
+    border-radius: 8px;
+}
+
+    .btn-primary:hover {
+        background-color: #333;
+    }
+
+/* CARDS */
+.card {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* INPUT FIELDS */
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+    .form-control:focus {
+        border-color: #000;
+        box-shadow: none;
+    }
+
+/* NAV PILLS */
+.nav-pills .nav-link.active {
+    background-color: #000;
+    color: #fff;
+}
+
+/* FOOTER */
+footer {
+    background: #ff7a00;
+    color: #fff;
+    text-align: center;
+    padding: 12px 0;
+    font-size: 14px;
+}
+
+/* SHADOW */
+.box-shadow {
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}

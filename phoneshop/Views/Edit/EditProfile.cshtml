@@ -1,0 +1,100 @@
+﻿@model Registration
+
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<style>
+    body {
+        background: #f5f7fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card {
+        border-radius: 15px;
+    }
+
+    h3 {
+        color: #ff7a00;
+        font-weight: 600;
+    }
+
+    /* Orange Button */
+    .custom-btn {
+        background-color: #ff7a00;
+        color: #fff;
+        border: none;
+        padding: 10px;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+        .custom-btn:hover {
+            background-color: #e66a00;
+            transform: scale(1.02);
+        }
+
+    label {
+        font-weight: 500;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="col-md-6 mx-auto">
+
+        <div class="card shadow p-4">
+
+            <h3 class="text-center mb-4"> Edit Profile</h3>
+
+            <form method="post">
+
+                <div class="mb-3">
+                    <label>Username</label>
+                    <input asp-for="registration_username" class="form-control" readonly />
+                </div>
+
+                <div class="mb-3">
+                    <label>Full Name</label>
+                    <input asp-for="registration_fullname" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label>Address</label>
+                    <input asp-for="registration_address" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label>City</label>
+                    <input asp-for="registration_city" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label>Email</label>
+                    <input asp-for="registration_emailid" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label>Contact</label>
+                    <input asp-for="registration_contactno" class="form-control" required />
+                </div>
+
+                <button type="submit" class="custom-btn w-100">
+                    Update Profile
+                </button>
+
+            </form>
+
+            <br />
+
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success text-center">
+                    @ViewBag.Message
+                </div>
+            }
+
+        </div>
+
+    </div>
+</div>

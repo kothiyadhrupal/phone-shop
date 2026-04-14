@@ -1,0 +1,108 @@
+﻿@model List<Registration>
+
+@{
+    ViewData["Title"] = "Users";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">👤 Users Management</h2>
+    <span class="badge bg-dark fs-6 p-2">Total Users: @Model.Count</span>
+</div>
+
+<div class="card border-0 shadow-lg rounded-4">
+    <div class="card-body">
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="alert alert-warning text-center fs-5">
+                🚫 No users found
+            </div>
+        }
+        else
+        {
+            <!-- 🔍 Search -->
+            <input type="text" id="searchBox" class="form-control mb-3" placeholder="🔍 Search user...">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle text-center" id="userTable">
+                    <thead class="table-dark">
+                        <tr>
+                            <th> Username</th>
+                            <th>Name</th>
+                            <th> City</th>
+                            <th> Email</th>
+                            <th> Contact</th>
+                            <th> Question</th>
+                            <th> Answer</th>
+                            <th> Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var user in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="badge bg-primary px-3 py-2">
+                                        @user.registration_username
+                                    </span>
+                                </td>
+
+                                <td class="fw-semibold">
+                                    @user.registration_fullname
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-secondary">
+                                        @user.registration_city
+                                    </span>
+                                </td>
+
+                                <td class="text-success fw-semibold">
+                                    @user.registration_emailid
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-info text-dark">
+                                        @user.registration_contactno
+                                    </span>
+                                </td>
+
+                                <td>@user.registration_securityquestion</td>
+
+                                <td class="text-muted">
+                                    @user.registration_answer
+                                </td>
+
+                                <!-- 🔥 DELETE BUTTON -->
+                                <td>
+                                    <form asp-action="Delete" method="post">
+                                        <input type="hidden" name="id" value="@user.registration_id" />
+
+                                        <button class="btn btn-danger btn-sm"
+                                                onclick="return confirm('Delete this user?')">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+    </div>
+</div>
+
+<script>
+    document.getElementById("searchBox").addEventListener("keyup", function () {
+        let value = this.value.toLowerCase();
+        let rows = document.querySelectorAll("#userTable tbody tr");
+
+        rows.forEach(row => {
+            row.style.display = row.innerText.toLowerCase().includes(value) ? "" : "none";
+        });
+    });
+</script>
