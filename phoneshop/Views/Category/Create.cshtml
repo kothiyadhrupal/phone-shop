@@ -19,36 +19,13 @@
         font-weight: 600;
     }
 
-    main {
-        flex: 1;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 20px;
-    }
-
-    .feedback-container {
-        background: #ffffff;
-        padding: 35px 30px;
-        border-radius: 15px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        width: 100%;
-        max-width: 420px;
-        text-align: center;
-        transition: 0.3s;
-    }
-
-        .feedback-container:hover {
-            transform: translateY(-5px);
-        }
-
     h2 {
         color: #ff7a00;
         margin-bottom: 25px;
         font-size: 26px;
+        text-align: center;
     }
 
-    /* ✅ FIXED INPUT STYLE */
     input, textarea {
         width: 100%;
         padding: 14px;
@@ -57,51 +34,26 @@
         margin-bottom: 18px;
         font-size: 14px;
         background: #fff;
-        color: #000; /* ✅ typing color BLACK */
+        color: #000;
         font-weight: 500;
     }
 
-        /* Placeholder */
-        input::placeholder,
-        textarea::placeholder {
-            color: #888;
-            font-weight: bold;
-        }
-
-        /* Focus Effect */
-        input:focus, textarea:focus {
-            outline: none;
-            border-color: #ff7a00;
-            box-shadow: 0 0 8px rgba(255,122,0,0.4);
-        }
-
-    textarea {
-        resize: none;
-    }
-
-    button {
-        width: 100%;
-        padding: 14px;
+    .view-btn {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 8px 12px;
         background-color: #ff7a00;
         color: #fff;
-        border: none;
-        border-radius: 8px;
-        font-weight: 600;
-        font-size: 16px;
-        cursor: pointer;
+        text-decoration: none;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 500;
         transition: 0.3s;
     }
 
-        button:hover {
+        .view-btn:hover {
             background-color: #e66a00;
-            transform: scale(1.03);
         }
-
-    .msg {
-        color: green;
-        font-weight: 500;
-        margin-bottom: 15px;
-    }
 </style>
 
 <h2 style="text-align:center">Add Category</h2>

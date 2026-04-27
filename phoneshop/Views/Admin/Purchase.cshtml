@@ -1,6 +1,6 @@
 ﻿@model List<phoneshop.Models.AdminPurchase>
 
-<h2 class="mb-4">🛒 Purchase List (Admin)</h2>
+<h2 class="mb-4"> Purchase List (Admin)</h2>
 
 <table class="table table-bordered table-striped text-center">
     <thead class="table-dark">
@@ -32,7 +32,7 @@
 
                 <td>₹@(item.a_quantity* item.product_price)</td>
 
-                <!-- 🔴 DELETE BUTTON -->
+                <!--  DELETE BUTTON -->
                 <td>
                     <form asp-action="DeletePurchase" method="post">
                         <input type="hidden" name="id" value="@item.addtocart_id" />
